@@ -1,0 +1,10 @@
+# Written by /end-session and /new-task; the founder commits with `git commit -F .commit-msg.txt` (ADR-020)
+.commit-msg.txt
+
+# Personal Claude Code settings
+.claude/settings.local.json
+CLAUDE.local.md
+
+node_modules/
+.env
+.env.*
