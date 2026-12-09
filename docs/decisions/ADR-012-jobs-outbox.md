@@ -5,4 +5,7 @@ Status: Accepted
 
 **Decision:** Write outbox row in the business transaction; pg-boss workers in the API process consume it idempotently.
 
+**Rejected:**
+- Inngest, or Vercel Cron + QStash (the first plan): pg-boss needs no extra infrastructure because the queue lives in Postgres.
+
 **Consequences:** No extra infrastructure (queue lives in Postgres). Can swap for a dedicated queue later.

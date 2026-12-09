@@ -5,4 +5,8 @@ Status: Accepted · extended by ADR-025
 
 **Decision:** `Money` type in domain; bigint storage; fx_rate and base amount stored on each document/line.
 
+**Rejected:**
+- Floats: they corrupt money.
+- int32: LBP values overflow it.
+
 **Consequences:** Exact arithmetic; historical reports never change when rates change.

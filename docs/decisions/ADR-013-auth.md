@@ -5,4 +5,7 @@ Status: Accepted · extended by ADR-024
 
 **Decision:** Better Auth; permission-key RBAC; salesman login only from bound devices.
 
-**Consequences:** Deviation from ChickTrack's Auth.js — justified by mobile + tenancy needs.
+**Rejected:**
+- Auth.js v5: weak for Expo; Better Auth handles web and mobile login and multiple tenants.
+
+**Consequences:** One library handles web cookies, mobile tokens and multiple tenants.

@@ -3,7 +3,7 @@
 > **Open work only.** A finished row is deleted and git keeps it. Deferred: [BACKLOG.md](BACKLOG.md).
 > Why and phases: [PRODUCT.md](PRODUCT.md) (planning only). How a row is worked: [WORKFLOW.md](WORKFLOW.md).
 
-**Last updated:** 2026-12-08 · DOCS-1 closed (ADR-022 to ADR-025) · next: DOCS-2
+**Last updated:** 2026-12-09 · DOCS-2 closed (P0 tasks to the template, P0-03/04/05 split into seven) · next: P0-01
 
 **Phase:** P0 — Foundations & risk spikes. **Exit:** every row below is gone, and the three risks are
 closed with their findings recorded in ADRs.
@@ -21,16 +21,17 @@ founder to cut scope or extend it; it never splits silently.
 
 | # | Task | Budget | Done when |
 |---|---|---|---|
-| DOCS-2 | [P0 task hygiene](tasks/DOCS-2-p0-task-hygiene.md): tasks rewritten to the template, oversize tasks split | 1 | Every P0 task follows `_TEMPLATE.md` and fits its budget; this table matches |
 | P0-01 | [Monorepo scaffold & tooling](tasks/P0-01-monorepo-scaffold.md) (npm workspaces) | 1 | `npm ci && npm run check` passes on a clean clone; a web → db import fails `deps:check`; CI runs on every PR |
 | P0-09 | [Docs tooling](tasks/P0-09-docs-tooling.md): API map, invariant report, docs check | 1 | `npm run docs:api` and `npm run check:docs` run in CI and fail on drift |
-| P0-02 | [Core libs](tasks/P0-02-core-libs.md): money, ids, time | 1 | Allocation never loses a minor unit; mixed currencies without fx throw; Beirut business date is correct |
-| P0-03 | [DB, tenancy & RLS](tasks/P0-03-db-tenancy-rls.md) | 2* | Tenant A can't read or write tenant B on any table; app role can't UPDATE/DELETE `audit_log`; seed creates Naya Farms |
-| P0-04 | [API skeleton, contract pipeline & auth](tasks/P0-04-api-skeleton-auth.md) | 3* | Cookie and token login reach a protected route; generated client compiles in web and mobile; every log line has `requestId` |
-| P0-05 | [Ledger core](tasks/P0-05-ledger-core.md) | 2* | Unbalanced journal rejected; UPDATE on a posted line fails in the DB; rebuild reproduces projections after random postings |
-| P0-08 | [SPIKE: offline push/pull round trip](tasks/P0-08-spike-sync.md) | 1 | Duplicate and out-of-order pushes are idempotent; a recorded session replays to identical server state |
-
-\* Over the size rule. DOCS-2 splits them and re-budgets.
+| P0-02 | [Core libs](tasks/P0-02-core-libs.md): money, ids, time | 1 | Allocation never loses a minor unit; mixed currencies without fx throw; 23:30 UTC is the next Beirut day in winter and summer |
+| P0-03a | [DB roles & Better Auth tables under RLS](tasks/P0-03a-db-roles-auth-tables.md) | 1 | Under tenant A, B's `tenant`/`membership`/`invitation` rows are invisible and unwritable; the app role owns nothing and has no BYPASSRLS |
+| P0-03b | [M01 tables, isolation test & seed](tasks/P0-03b-m01-tables-isolation.md) | 1 | Tenant A can't read or write B on every tenant table; app role can't UPDATE/DELETE `audit_log`; seed creates Naya Farms and re-runs safely |
+| P0-04a | [API skeleton](tasks/P0-04a-api-skeleton.md): Hono, health, errors, logs, Sentry | 1 | Every log line has `requestId`; bad input → 400 and a throw → 500 in the error model; health matches its schema |
+| P0-04b | [Contract pipeline](tasks/P0-04b-contract-pipeline.md): OpenAPI and the typed client | 1 | A fresh `npm run api:gen` equals the committed output; the client typechecks in web and mobile |
+| P0-04c | [Auth: web and mobile login](tasks/P0-04c-auth-login.md) on the M01 tables | 1 | Cookie and token login reach `GET /v1/me`; a non-member gets 403 (M01-I1); log lines carry `tenantId` and `userId` |
+| P0-05a | [Ledger tables & posting](tasks/P0-05a-ledger-tables-posting.md) | 1 | A posting succeeds iff it balances; UPDATE/DELETE on posted rows fails in the DB; a reversal nets to zero |
+| P0-05b | [Ledger projections & rebuild](tasks/P0-05b-ledger-projections.md) | 1 | Rebuild equals the projections after random postings; a failed posting changes no projection; concurrent postings serialize |
+| P0-08 | [SPIKE: offline push/pull round trip](tasks/P0-08-spike-sync.md) | 1 | Duplicate and out-of-order pushes are idempotent; a recorded session replays to identical server state; a late-committing row is still pulled |
 
 ## In parallel: hardware spikes (start when the hardware arrives)
 

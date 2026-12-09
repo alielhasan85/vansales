@@ -5,4 +5,7 @@ Status: Accepted
 
 **Decision:** `@hono/zod-openapi` routes; `npm run api:gen` emits OpenAPI + typed client used by web and mobile; breaking change = new version.
 
+**Rejected:**
+- Hand-written request types: they drift from the real contract.
+
 **Consequences:** Public API comes almost free; contract tests catch drift.
