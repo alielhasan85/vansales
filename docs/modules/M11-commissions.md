@@ -1,5 +1,5 @@
 # M11 — Commissions
-Phase: P3
+Phase: P4
 
 ## Owns (entities)
 CommissionRule, CommissionEntry

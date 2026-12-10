@@ -10,3 +10,4 @@ A line moves to [NOW.md](NOW.md) only when the founder says so, and then gets a 
 - Nightly projection-drift job and alert (pg-boss, ledger.md#rules) has no task; P0-05b leaves it out · DOCS-2 · 2026-12-09
 - "Rejected" lines for ADR-003, 008, 015, 018 and 019: the founder's claude.ai chats didn't cover them · DOCS-2 · 2026-12-09
 - M01 DeviceBinding and NumberSeries (M01-I2…I4) have no task; P1's offline sale needs device numbers · DOCS-2 · 2026-12-09
+- Design track: a ride-along day with Naya's salesman and a clickable prototype of the salesman app, before P1's screens · review vs mature van-sales apps · 2026-12-09

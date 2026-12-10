@@ -53,5 +53,8 @@ Out (explicitly not now): login, sessions and the API (P0-04c); `role`, `permiss
   the id? Check before writing the schema.
 - A tenant picker needs tenant names, but `tenant` shows only `id = app.tenant_id`. Read each name
   under its own tenant, or does `tenant` need a policy like `membership`'s? Ask; it may need an ADR.
+- Prisma stays (ADR-016) on the founder's condition that it doesn't limit the app. If the extension can't
+  keep `app.tenant_id` set inside an interactive transaction (ledger posting and its `FOR UPDATE` locks need
+  one), stop and ask: that is the point to reconsider Drizzle.
 - How CI gets Postgres + PostGIS for these tests (a service container in GitHub Actions?) is the
   plan's choice.

@@ -1,5 +1,5 @@
 # M05 — Customers & routes
-Phase: P2 (routes P3)
+Phase: P1 (basic list for cash sales), P2 (credit customers), routes P3
 
 ## Owns (entities)
 Customer, CustomerGroup, Route, RouteStop, GeoPoint
@@ -15,7 +15,9 @@ createCustomer, blockCustomer, planRoute
 customer.blocked
 
 ## Open issues
-None.
+- New customer met in the field: can a salesman add one offline (pending approval, cash only until approved)?
+  [sync.md](../architecture/sync.md) today sends customer data only from server to device. Ask the founder
+  when M05 is built.
 
 ## Code
 Generated (ADR-021): [public API](../generated/api/m05-customers-routes.md) · [invariant tests](../generated/invariants.md)

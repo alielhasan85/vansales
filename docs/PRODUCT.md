@@ -27,15 +27,25 @@ M06 Van operations · M07 Credit control · M08 Cash custody & settlement · M09
 M10 Costing & profitability · M11 Commissions · M12 Reporting · M13 Platform/SaaS. Details: `modules/`.
 
 ## Phases (each ends usable in the real business)
+Each phase ships in releases. A release is used in the real business for a few days before the next one is
+planned. It starts with the simplest version (one price list, one currency); later releases extend it, they
+don't rebuild it.
+
 - **P0 Foundations & risk spikes (2–3 wk):** repo, CI, boundaries, DB+RLS, auth, money/time/ID libs, GL core,
   sync skeleton. Spikes on real hardware: Arabic bitmap receipt on the chosen Bluetooth printer; 10-hour background
-  GPS on the chosen Android phone; offline push/pull round trip.
-- **P1 Walking skeleton (1–2 wk):** one product, one warehouse, one van, one customer, end to end:
-  load-out → offline sale → print → sync → collection → settlement → GL balances to zero.
-- **P2 MVP: run one van for real (4–6 wk):** full M02, M04, M05 (basic), M06, M07, M08, daily report.
+  GPS on the chosen Android phone; offline push/pull round trip. Alongside: a clickable prototype of the
+  salesman app (fake data, Arabic), tried on a ride-along day with Naya's salesman.
+- **P1 First cash sale, used for real (2–3 wk):** one van, cash only, one currency, one price list:
+  load-out → offline sale → receipt (printed, or on screen / WhatsApp until the printer works) → sync →
+  settlement → GL balances to zero. Exit: the real van sells to cash customers with it.
+- **P2 Run one van fully (4–6 wk), two releases:** (1) credit customers: credit sales, limit block,
+  collections, balance and statement; (2) Lebanon money and returns: LBP and mixed payments with change,
+  returns and breakage, expenses paid from the salesman's cash, the owner's daily summary.
   Exit: a full Beirut day offline, settlement with zero unexplained variance, owner gets daily summary.
-- **P3 Tracking & profit:** M09 live map + geofenced visits, routes, M10 profitability (direct vs middleman), M11.
-- **P4 Multi-van & multi-supplier:** M03 procurement + lots/FEFO, supervisors, approval codes, cheques, leak dashboard.
+- **P3 Tracking & profit, two releases:** (1) routes, geofenced visits, no-sale reasons, live map (M09);
+  (2) profitability direct vs middleman, van costs (M10).
+- **P4 Multi-van & multi-supplier:** supervisors, approval codes, cheques, commissions (M11), M03 procurement
+  + lots/FEFO, leak dashboard.
 - **P5 SaaS readiness:** onboarding, plans/billing per van, white-label receipts, public API/webhooks,
   e-invoicing adapters, load test at design target, security review.
 - **P6 Intelligence:** route optimization, demand forecast, anomaly detection on variances.

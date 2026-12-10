@@ -1,5 +1,5 @@
 # M08 — Cash custody & settlement
-Phase: P2
+Phase: P1 (cash settlement), P2 (currencies, expenses)
 
 ## Owns (entities)
 SalesmanCash(projection), Settlement, SettlementLine, Deposit, Variance, Expense

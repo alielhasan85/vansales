@@ -21,6 +21,12 @@ priceList.published
 - Packing units (e.g. a carton of 12 packs loaded or sold as one line): needed? Each pack size is already its own
   product ([data.md](../architecture/data.md)); `Unit` and `UnitConversion` stay only if yes. Ask the founder
   when M02 is built.
+- Price change while vans are offline: on push the server re-runs the rules with today's state
+  ([sync.md](../architecture/sync.md#endpoints)), so a sale priced before a midday change would be rejected.
+  Price lists effective from a business date, and each invoice line keeps the list version it used? Ask the
+  founder when M02 is built (P1).
+- Promotions: which offer types Naya needs (e.g. buy 10, get 1 free), and the free-goods posting row in
+  [ledger.md](../architecture/ledger.md) (stock leaves with no sale). Agree both before `Promotion` is built.
 
 ## Code
 Generated (ADR-021): [public API](../generated/api/m02-catalog-pricing.md) · [invariant tests](../generated/invariants.md)
