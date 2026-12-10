@@ -1,5 +1,5 @@
 # ADR-009: Money as bigint minor units + currency, fx frozen per document
-Status: Accepted · extended by ADR-025
+Status: Accepted · extended by ADR-025, ADR-027
 
 **Context:** Floats corrupt money; LBP values overflow int32; Lebanon is dual-currency.
 

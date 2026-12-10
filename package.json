@@ -16,7 +16,7 @@
     "typecheck": "tsc --noEmit -p . && npm run typecheck --workspaces --if-present",
     "deps:check": "depcruise apps packages --config packages/config/dependency-cruiser.js",
     "test": "vitest run",
-    "test:domain": "vitest run packages/domain --coverage --passWithNoTests",
+    "test:domain": "vitest run packages/domain --coverage",
     "check": "npm run lint && npm run typecheck && npm run deps:check && npm test && npm run test:domain"
   },
   "devDependencies": {
@@ -26,6 +26,7 @@
     "dependency-cruiser": "^18.9.1",
     "eslint": "^10.16.0",
     "eslint-config-prettier": "^10.2.0",
+    "fast-check": "^4.11.0",
     "prettier": "^3.10.2",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.75.0",

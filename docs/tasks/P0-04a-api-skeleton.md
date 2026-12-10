@@ -35,7 +35,10 @@ Out (explicitly not now): auth, tenant and user in the context, the DB transacti
 
 ## Notes / open questions
 - The error model's shape (fields, error codes) is written nowhere yet. Propose it in the plan: every
-  client will read it, so it may need an ADR.
+  client will read it, so it may need an ADR. The domain throws plain `RangeError` (P0-02): decide
+  how domain errors map to 4xx.
+- Set a request body size limit: `parseAmount` runs `BigInt()` on any digit string before its range
+  check, so a huge one costs CPU (P0-02 security review).
 - Is `requestId` always made by the server, or taken from an incoming header when the phone sends one?
 - Workspace packages export TypeScript source with no build step (ADR-026), so the API needs a
   TypeScript runner or a bundler to start. Choose it in the plan: it is a new dependency (rule 12).
