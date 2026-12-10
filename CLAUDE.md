@@ -48,6 +48,8 @@ TypeScript domain package.
 17. **Docs change in the same commit, edited in place.** Delete what's done. Never write session logs,
     "Done:" lists, dated changelogs, or copies of code (ADR-021).
 18. **Don't start dev servers or builds unless asked.**
+19. **Every code file opens with a plain-language `//` comment:** what it does and why, one sentence or
+    a short paragraph, with no ADR or task references (ADR-029).
 
 ## Commands
 

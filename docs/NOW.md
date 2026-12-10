@@ -3,7 +3,7 @@
 > **Open work only.** A finished row is deleted and git keeps it. Deferred: [BACKLOG.md](BACKLOG.md).
 > Why and phases: [PRODUCT.md](PRODUCT.md) (planning only). How a row is worked: [WORKFLOW.md](WORKFLOW.md).
 
-**Last updated:** 2026-12-10 · P0-02 core libs (money, ids, time) closed (ADR-027) · next: P0-02b
+**Last updated:** 2026-12-10 · P0-02b fx conversion closed (ADR-028), file headers (ADR-029) · next: P0-03a
 
 **Phase:** P0 — Foundations & risk spikes. **Exit:** every row in "In order" and "In parallel" is gone, and
 the three risks are closed with their findings recorded in ADRs.
@@ -23,7 +23,6 @@ founder to cut scope or extend it; it never splits silently.
 
 | # | Task | Budget | Done when |
 |---|---|---|---|
-| P0-02b | [Fx conversion](tasks/P0-02b-fx-conversion.md) with a frozen rate | 1 | Ties round half away from zero in both directions and both signs; an unknown currency pair throws |
 | P0-03a | [DB roles & Better Auth tables under RLS](tasks/P0-03a-db-roles-auth-tables.md) | 1 | Under tenant A, B's `tenant`/`membership`/`invitation` rows are invisible and unwritable; the app role owns nothing and has no BYPASSRLS |
 | P0-03b | [M01 tables, isolation test & seed](tasks/P0-03b-m01-tables-isolation.md) | 1 | Tenant A can't read or write B on every tenant table; app role can't UPDATE/DELETE `audit_log`; seed creates Naya Farms and re-runs safely |
 | P0-04a | [API skeleton](tasks/P0-04a-api-skeleton.md): Hono, health, errors, logs, Sentry | 1 | Every log line has `requestId`; bad input → 400 and a throw → 500 in the error model; health matches its schema |

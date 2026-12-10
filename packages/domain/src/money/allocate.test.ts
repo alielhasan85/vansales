@@ -1,3 +1,6 @@
+// Checks that splitting a total never loses or creates a single coin, that every part is close to its
+// fair share, and that the leftover coins always go to the same lines.
+
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { allocate } from './allocate';

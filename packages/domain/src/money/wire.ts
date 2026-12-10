@@ -1,3 +1,7 @@
+// Turns amounts into text and back, for sending them between the phone and the server. Large amounts
+// don't survive as plain JSON numbers, so they travel as a string of digits, and anything that isn't a
+// clean whole number, or is too big for the database, is refused on arrival.
+
 const decimalInteger = /^-?\d+$/;
 // Amounts are stored in a Postgres bigint column (int8), so a wider one is rejected here, not at insert.
 const int8Min = -(2n ** 63n);

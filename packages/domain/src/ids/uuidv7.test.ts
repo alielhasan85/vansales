@@ -1,3 +1,7 @@
+// Checks that IDs come out in the standard format, sort in the order they were made, put the time and the
+// random part exactly where the standard says, and that a bad time or the wrong number of random bytes is
+// refused.
+
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { uuidv7 } from './uuidv7';

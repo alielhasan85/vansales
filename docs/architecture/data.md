@@ -4,7 +4,8 @@
 - **Money:** `bigint` minor units + `char(3)` currency. LBP amounts are large → bigint mandatory. Rounding rules and
   allocation (splitting totals across lines) only in `domain/money`. Base-currency amount stored alongside.
   JSON and device SQLite carry it as a decimal-integer string ([ADR-025](../decisions/ADR-025-money-on-the-wire.md)).
-  Fx conversion rounds half away from zero; LBP has 0 minor units ([ADR-027](../decisions/ADR-027-fx-rounding-and-currency-digits.md)).
+  Fx conversion rounds half away from zero; LBP has 0 minor units ([ADR-027](../decisions/ADR-027-fx-rounding-and-currency-digits.md));
+  a rate's format: [ADR-028](../decisions/ADR-028-fx-rate-format.md).
 - **Quantities:** integer count of the product's own stock unit; each pack size is its own product with its own
   stock (a 6-egg pack and a 30-egg tray are two products).
 - **Time:** `timestamptz` (UTC). `business_date date` computed with tenant timezone (Asia/Beirut for Naya).

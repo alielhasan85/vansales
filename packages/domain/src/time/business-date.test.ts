@@ -1,3 +1,6 @@
+// Checks that the working day turns over at midnight in Beirut, in summer and winter time alike, not at
+// midnight on the universal clock, and that an unknown time zone is refused.
+
 import { describe, expect, it } from 'vitest';
 import { businessDate, fromUsDate } from './business-date';
 

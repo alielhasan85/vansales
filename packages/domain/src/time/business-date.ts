@@ -1,3 +1,7 @@
+// Works out which working day a moment belongs to, using the company's own time zone (Beirut for Naya
+// Farms). A sale made at 1 a.m. in Beirut belongs to that Beirut day, even though the universal clock the
+// server keeps (UTC) still shows the day before.
+
 const usDate = /^(\d{2})\/(\d{2})\/(\d{4})$/;
 
 /** Reorders an `MM/DD/YYYY` date to `YYYY-MM-DD`; throws `RangeError` on any other shape. */

@@ -1,3 +1,7 @@
+// Creates the unique ID of every record. The phone has to create IDs offline without asking the server,
+// and IDs made later sort after earlier ones, which keeps the database fast. The time and the random
+// bytes are passed in, so the same input always gives the same ID.
+
 const maxUnixMs = 2 ** 48;
 const randomByteCount = 10;
 

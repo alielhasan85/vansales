@@ -17,3 +17,6 @@ A line moves to [NOW.md](NOW.md) only when the founder says so, and then gets a 
 - ADR-025's `^-?\d+$` accepts non-canonical amounts (`"007"`, `"-0"`), so one value has two strings; matters if amounts are hashed or compared as strings (idempotency keys, P0-08) · P0-02 · 2026-12-10
 - Validate the tenant time zone as a canonical IANA name where M01 stores it: `Intl` also takes offsets like `+02:00`, which ignore Beirut's DST · P0-02 review · 2026-12-10
 - `Money` is a structural type, so a `{ amount, currency }` literal skips `money()`'s currency check; a branded type would need an ADR · P0-02 review · 2026-12-10
+- First document task: the `fx_rate` column, Zod schema and `formatFxRate` (ADR-028 consequences), and the base amounts of lines vs the total (suggested: convert the total once, then `allocate()` it across lines by document amount) · P0-02b · 2026-12-10
+- `convert` and `multiply` can return an amount outside Postgres int8, and `formatAmount` doesn't check: check the range where documents are written, so a phone never syncs an amount the server rejects · P0-02b review · 2026-12-10
+- `parseAmount` and `parseFxRate` echo the whole rejected input in their error message, so a huge string lands in logs and Sentry: truncate it, or cap the request body in P0-04a · P0-02b review · 2026-12-10

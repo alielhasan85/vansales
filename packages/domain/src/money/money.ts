@@ -1,3 +1,8 @@
+// The basic money type: an amount counted as a whole number of the currency's smallest coin (cents for
+// dollars, single pounds for Lebanese pounds), never as a decimal, so nothing is lost to rounding.
+// Adding or subtracting amounts in two different currencies is refused, because that needs an exchange
+// rate.
+
 /** An exact amount: bigint minor units of an ISO 4217 currency (ADR-009). */
 export type Money = { readonly amount: bigint; readonly currency: string };
 

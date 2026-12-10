@@ -1,3 +1,6 @@
+// Checks that an amount sent as text comes back exactly the same, huge and negative ones included, and
+// that malformed or oversized text is refused.
+
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { formatAmount, parseAmount } from './wire';

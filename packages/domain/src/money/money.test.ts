@@ -1,3 +1,6 @@
+// Checks the basic money type: amounts add, subtract and multiply exactly even when they are huge, a
+// malformed currency code is refused, and dollars and pounds can never be added together by accident.
+
 import { describe, expect, it } from 'vitest';
 import { add, money, multiply, subtract } from './money';
 

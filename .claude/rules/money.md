@@ -19,7 +19,7 @@ paths:
   permission and logged with a reason.
 - **On the wire and on the device (ADR-025):** JSON `{ "amount": "<minor units, decimal-integer string>",
   "currency": "USD" }`; Zod checks `^-?\d+$` and transforms to `bigint`. `fx_rate` is a decimal string
-  (document currency per one base unit). Device SQLite stores TEXT, converted at the repository boundary;
+  (document currency per one base unit), parsed once by `parseFxRate` into `FxRate` (ADR-028). Device SQLite stores TEXT, converted at the repository boundary;
   no money arithmetic in device SQL.
 
-Docs: ADR-009 · ADR-025 · `docs/architecture/data.md` · `docs/architecture/ledger.md`
+Docs: ADR-009 · ADR-025 · ADR-028 · `docs/architecture/data.md` · `docs/architecture/ledger.md`

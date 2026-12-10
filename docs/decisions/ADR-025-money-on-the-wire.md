@@ -1,5 +1,5 @@
 # ADR-025: Money on the wire and on the device is a decimal-integer string
-Status: Accepted · 2026-12-08 · Extends ADR-009 · extended by ADR-027
+Status: Accepted · 2026-12-08 · Extends ADR-009 · extended by ADR-027, ADR-028
 
 **Context:** ADR-009 stores money as bigint. `JSON.stringify` throws on a BigInt, a JSON number loses
 precision above 2^53, and SQLite returns an INTEGER to JavaScript as a number.

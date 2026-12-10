@@ -1,3 +1,7 @@
+// Splits a total into parts in proportion to weights, for example spreading a discount across the lines
+// of an invoice. The parts always add up exactly to the total, and the leftover coins always go to the
+// same lines, so the phone and the server produce the same split.
+
 import type { Money } from './money';
 
 /** Splits a total across non-negative weights by largest remainder; the parts sum exactly to it. */
