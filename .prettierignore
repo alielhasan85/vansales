@@ -1,0 +1,5 @@
+docs/
+**/*.md
+.claude/
+package-lock.json
+coverage/

@@ -28,6 +28,8 @@ iOS.
 
 ## Notes / open questions
 - Needs the printer and the target phone: NOW.md "Founder actions".
+- Does the throwaway screen live in `apps/mobile` (installing Expo there) or in a scratch app outside
+  the workspaces? Decide in the plan, together with P0-07.
 - Spike: findings (printer model, Bluetooth and rendering library, bitmap width, measured times,
   reconnect behaviour) move to an ADR at `/end-session`; this file is then deleted. The library is a
   new dependency, so the ADR records it.

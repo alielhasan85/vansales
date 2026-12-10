@@ -28,7 +28,7 @@ almost certainly never needed below thousands of vans.
 | Maps | MapLibre (web), react-native-maps (mobile) | |
 | i18n | Shared JSON keys; next-intl / i18next | Arabic RTL first-class |
 | Printing | Receipt → bitmap → ESC/POS over Bluetooth | Correct Arabic on cheap printers |
-| Quality | Vitest, fast-check (property tests), Playwright, Maestro, dependency-cruiser | |
+| Quality | Vitest + coverage-v8, fast-check (property tests), Playwright, Maestro, dependency-cruiser, ESLint (typescript-eslint strict), Prettier | One `npm run check` locally and in CI (ADR-026) |
 | Observability | pino JSON logs, Sentry, OpenTelemetry-ready, uptime checks | ADR-015 |
 
 ## Repo layout

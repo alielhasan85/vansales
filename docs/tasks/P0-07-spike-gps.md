@@ -28,6 +28,8 @@ the mock-location flag (M09-I2); iOS.
 
 ## Notes / open questions
 - Needs the target phone: NOW.md "Founder actions".
+- Does the dev client live in `apps/mobile` (installing Expo there) or in a scratch app outside the
+  workspaces? Decide in the plan, together with P0-06.
 - Where do the batches go before the API is deployed: a file on the phone, or a throwaway endpoint?
   Decide in the plan.
 - Spike: findings (sampling settings, battery use, the phone settings that keep tracking alive, gap

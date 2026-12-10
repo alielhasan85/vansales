@@ -2,7 +2,7 @@
 
 Multi-tenant cash van-sales & distribution platform. Tenant #1: Naya Farms (eggs, Lebanon).
 Modular monolith: Hono API + Next.js back office + Expo salesman app (Android first), sharing a pure
-TypeScript domain package. **Phase 0: no code yet.**
+TypeScript domain package.
 
 ## Start here
 
@@ -51,12 +51,15 @@ TypeScript domain package. **Phase 0: no code yet.**
 
 ## Commands
 
-Created by P0-01 and P0-09; until then nothing runs.
+Not there yet: `db:seed` (P0-03b), `api:gen` (P0-04b), `docs:api` and `check:docs` (P0-09), `dev`
+(no task yet). Toolchain: ADR-026. Windows: run from `D:\nextjs\vansales` (capital `D:`); from a
+lowercase `d:\` path Vitest loads twice and every suite fails on `describe`.
 
 ```
-npm run check          # lint + typecheck + deps:check + test: run before saying done
+npm run check          # lint + typecheck + deps:check + test + test:domain: run before saying done
+npm run format         # Prettier writes code, JSON and YAML (lint only checks)
 npm test               # Vitest (unit + integration)
-npm run test:domain    # domain invariants, 100% branch coverage
+npm run test:domain    # domain invariants, 100% coverage (branches, lines, functions)
 npm run docs:api       # regenerate docs/generated/ (API map + invariant report)
 npm run check:docs     # links resolve, size limits, no log sections, generated files fresh
 npm run api:gen        # regenerate OpenAPI + typed client

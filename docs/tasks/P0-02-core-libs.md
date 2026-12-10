@@ -9,7 +9,8 @@ wire format), UUIDv7 and the tenant business date.
 In: the `Money` type and its arithmetic; adding across currencies only with an explicit fx rate;
 allocation of a total across lines; conversion with a frozen `fx_rate` (document currency per one base
 unit, ADR-025); parse and format of the decimal-integer wire string (ADR-025); UUIDv7; business date
-from a UTC instant and an IANA timezone (ADR-010). One-line TSDoc on every export.
+from a UTC instant and an IANA timezone (ADR-010). One-line TSDoc on every export. Drop
+`--passWithNoTests` from the root `test:domain` script once domain has tests.
 Out (explicitly not now): number series (M01); price lists and discounts (M02); the Zod schemas and
 routes that carry money (P0-04b and later); any DB column.
 
@@ -44,5 +45,7 @@ routes that carry money (P0-04b and later); any DB column.
   bytes as arguments, or live outside `packages/domain`?
 - The rounding rule for fx conversion isn't written anywhere: ask the founder before coding it.
 - The business date runs on the phone too: check that Hermes (Expo) supports `Intl` with a `timeZone`
-  before choosing it; a timezone library would need an ADR.
+  before choosing it; a timezone library would need an ADR. Lint can't see host-timezone reads
+  (`Intl.DateTimeFormat` without `timeZone`, `Date#getHours` and the other local getters): always
+  pass the tenant's `timeZone`.
 - How weights are typed (bigint, integer ratios) and how remainders are spread are the plan's choice.
